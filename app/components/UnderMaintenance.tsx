@@ -45,7 +45,7 @@ const UnderMaintenance = () => {
 
         {/* Heading */}
         <h1 className="mb-5 text-3xl font-semibold tracking-tight text-white sm:text-4xl md:text-5xl">
-          We're building
+          We&apos;re building
           <br />
           <span className="text-orange-500">something bigger.</span>
         </h1>
@@ -53,8 +53,8 @@ const UnderMaintenance = () => {
         {/* Description */}
         <p className="max-w-md text-sm leading-7 text-neutral-400 sm:text-base">
           ColossalCodes is temporarily offline while we work on improvements to
-          the platform. We're rebuilding, refining, and preparing for what's
-          next.
+          the platform. We&apos;re rebuilding, refining, and preparing for
+          what&apos;s next.
         </p>
 
         {/* Divider */}
