@@ -1,73 +1,91 @@
-/* eslint-disable @next/next/no-img-element */
+"use client";
+
 const UnderMaintenance = () => {
   return (
-    <div className="relative flex flex-col items-center justify-center min-h-screen bg-black text-center px-4 py-8 overflow-hidden">
-      {/* Glow background */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,140,0,0.15),transparent_70%)] animate-pulse"></div>
+    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#080808] px-6 py-12 text-center">
+      {/* Ambient background */}
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(249,115,22,0.09),transparent_65%)]" />
 
-      {/* Neon grid */}
+      {/* Subtle grid */}
       <div
-        className="absolute inset-0 opacity-10"
+        className="pointer-events-none absolute inset-0 opacity-[0.035]"
         style={{
-          backgroundImage: `
-            linear-gradient(#ff880025 1px, transparent 1px),
-            linear-gradient(90deg, #ff880025 1px, transparent 1px)
-          `,
-          backgroundSize: "50px 50px",
+          backgroundImage:
+            "linear-gradient(#ffffff 1px,transparent 1px),linear-gradient(90deg,#ffffff 1px,transparent 1px)",
+          backgroundSize: "48px 48px",
         }}
-      ></div>
-
-      {/* GIF */}
-      <img
-        src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExbjl4b2xxMzhveTNjbGtyb3lsb3pqbHp4bmg2dGRnaHRxcjlmZTV2bCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/yph35Uf4OQAVxpSJTe/giphy.gif"
-        alt="System reboot in progress"
-        className="w-28 h-28 sm:w-36 sm:h-36 md:w-44 md:h-44 mb-6 z-10 drop-shadow-[0_0_20px_rgba(255,120,0,0.4)]"
       />
 
-      {/* Title */}
-      <h1 className="text-2xl sm:text-3xl md:text-3xl font-extrabold mb-4 bg-gradient-to-r from-orange-600 via-orange-500 to-orange-400 text-transparent bg-clip-text tracking-wide z-10">
-        ⚡ Epic Launch Incoming
-      </h1>
+      <div className="relative z-10 flex max-w-xl flex-col items-center">
+        {/* Animated visual */}
+        <div className="relative mb-10 flex h-32 w-32 items-center justify-center">
+          <div className="absolute inset-0 rounded-full border border-orange-500/20" />
 
-      {/* Subtitle */}
-      <p className="text-sm sm:text-base md:text-lg text-gray-300 max-w-3xl md:max-w-3xl mb-6 z-10 leading-relaxed">
-        Our system is undergoing a major rebuild to power the next generation of
-        learning tools. A more advanced, more capable
-        <span className="text-orange-600 font-semibold"> ColossalCodes</span> is
-        being crafted behind the scenes.
-      </p>
+          <div className="absolute inset-2 rounded-full border border-dashed border-orange-500/30 animate-[spin_18s_linear_infinite]" />
 
-      {/* Divider */}
-      <div className="h-1 w-32 sm:w-40 md:w-52 mx-auto bg-gradient-to-r from-orange-600 via-orange-500 to-orange-400 rounded-full mb-8 opacity-80"></div>
+          <div className="absolute inset-5 rounded-full border border-orange-500/20 animate-pulse" />
 
-      {/* Button */}
-      <a
-        href="https://youtube.com/@colossalcodes"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="
-          px-3 py-2 
-          sm:px-5 sm:py-3 
-          text-sm sm:text-base md:text-lg text-gray-900
-          rounded-xl font-semibold
-          bg-gradient-to-r from-orange-400 to-orange-600 
-          shadow-[0_0_15px_rgba(255,120,0,0.6)]
-          hover:shadow-[0_0_25px_rgba(255,120,0,0.9)]
-          transition-all duration-300 z-10
-        "
-      >
-        Subscribe us on YouTube
-      </a>
+          <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-orange-500/30 bg-orange-500/10 shadow-[0_0_35px_rgba(249,115,22,0.15)]">
+            <span className="text-3xl font-bold text-orange-500">C</span>
+          </div>
 
-      {/* Footer */}
-      <div className="text-xs sm:text-sm text-gray-500 mt-10 z-10">
-        &copy; {new Date().getFullYear()}{" "}
-        <span className="bg-gradient-to-r from-orange-600 via-orange-500 to-orange-400 text-transparent bg-clip-text font-semibold">
-          ColossalCodes
-        </span>{" "}
-        — Rebooting for greatness.
+          {/* Orbiting dot */}
+          <div className="absolute inset-0 animate-[spin_5s_linear_infinite]">
+            <div className="absolute left-1/2 top-0 h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-orange-500 shadow-[0_0_12px_#f97316]" />
+          </div>
+        </div>
+
+        {/* Status */}
+        <div className="mb-6 flex items-center gap-2 rounded-full border border-orange-500/20 bg-orange-500/[0.06] px-4 py-2">
+          <span className="h-2 w-2 animate-pulse rounded-full bg-orange-500" />
+          <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-orange-400">
+            Under Maintenance
+          </span>
+        </div>
+
+        {/* Heading */}
+        <h1 className="mb-5 text-3xl font-semibold tracking-tight text-white sm:text-4xl md:text-5xl">
+          We're building
+          <br />
+          <span className="text-orange-500">something bigger.</span>
+        </h1>
+
+        {/* Description */}
+        <p className="max-w-md text-sm leading-7 text-neutral-400 sm:text-base">
+          ColossalCodes is temporarily offline while we work on improvements to
+          the platform. We're rebuilding, refining, and preparing for what's
+          next.
+        </p>
+
+        {/* Divider */}
+        <div className="my-9 h-px w-20 bg-gradient-to-r from-transparent via-orange-500/60 to-transparent" />
+
+        {/* Brand */}
+        <p className="text-sm font-semibold tracking-wide text-neutral-200">
+          COLOSSAL<span className="text-orange-500">CODES</span>
+        </p>
+
+        <p className="mt-3 text-xs text-neutral-600">
+          A better learning experience is in the making.
+        </p>
+
+        {/* YouTube */}
+        <a
+          href="https://youtube.com/@colossalcodes"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-8 text-xs font-medium text-neutral-400 transition-colors hover:text-orange-400"
+        >
+          Follow our journey on YouTube
+          <span className="ml-1 text-orange-500">↗</span>
+        </a>
+
+        {/* Footer */}
+        <footer className="mt-14 text-[11px] tracking-wide text-neutral-700">
+          © {new Date().getFullYear()} ColossalCodes. All rights reserved.
+        </footer>
       </div>
-    </div>
+    </main>
   );
 };
 
